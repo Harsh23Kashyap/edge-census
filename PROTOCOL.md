@@ -1,0 +1,25 @@
+# Prospective protocol — Edge Census
+
+Frozen before simulation outcomes. Extends the measurement-population question in Tyagi/Razavi ISCAS2026 with an authored timing-error diagnostic. No Cadence/PDK run, circuit-level replication, measured silicon, BER or hardware-improvement claim. Source's94/109fs values are nominal authored parameters, not recovered raw source measurements. Source table numbers are reference context only.
+
+## Fixed model and cohort
+
+72 settings, in this nested order: I/Q marginal RMS pair(94,94) or(94,109)fs; common variance fraction[0,.5,.9] of min(sigmaI²,sigmaQ²); common AR(1) adjacent-event correlation rho[0,.9,.999]; deterministic8-event transition motif all[0..7], I-heavy[0,1,2,4], Q-heavy[0,1,3,5], sparse-balanced[0,7]. I events are even indices, Q odd. Motifs repeat over65536potentialevents; sparse gaps retained, not spliced into uniform time. Hypothetical fCK10GHz, potential direct4:1MUX transition spacing1/(4fCK)=25ps. Motifs are authored edge masks, not data extracted from actual MUX gates or stochastic NRZ traffic.
+
+For each setting32 independent replicates; seed20261216+1000*settingindex+replicate. PCG64/NumPy2.4.4, scipy1.17.1. Common timing error C[n]=rho*C[n−1]+sqrt(vC*(1−rho²))*Z[n], stationary Gaussian initial C[−1]~N(0,vC). Branch-white errors independent across potential events with variance sigma_branch²−vC, independent of C. Observed timing error E[n]=C[n]+U[n]. Sampling masks fixed independent of all noise. Zero common variance remains a control; equal I/Q marginals remain an occupancy control.
+
+## Comparators and metrics
+
+Marginal edge second moment: uniform-population control(sigmaI²+sigmaQ²)/2; selected-population calculation mean_selected(sigma_branch²). Expected observed pulse-width-error second moment: for each consecutive selected pair(i,j), sigma_i²+sigma_j²−2vC*rho^(j−i), averaged over retained pairs. Independence-only control omits covariance. These are ordinary conditional-variance identities, not new estimators/theorems. Controls have the same known model inputs; this tests what the scalar summaries omit, not learning unknown physical parameters.
+
+Per replicate save mean E_selected² and mean(E_j−E_i)², means, counts, actual I/Q exposure, exact gap histogram, unselected event moment, lag1 common covariance, and representative first64potentialevents with E,C,U,mask,branch. Store all32replicates per setting, do not select favorable seeds. Primary: descriptive mean over72settings of abs(pooled replicate edge second moment−predictor)/true selected second moment, contrasting uniform control and population calculation. Do not attach a population CI across authored settings. Secondary: analogous pulse-width moment error for independence versus covariance calculation, all per-setting outcomes and controls. Report each setting's mean empirical moment and bootstrap95 interval over32 independent replicates,10000resamples,seed5510+settingindex. These intervals express Monte Carlo uncertainty of that fixed model, not hardware/population uncertainty. No threshold optimization/rerun based on outcomes.
+
+## Spectral diagnostic
+
+For the unmasked potential-event grid only, time-average timing-error PSD is vC(1−rho²)/(1+rho²−2rho*cos(2pi f))+vWhite, f in[-.5,.5]cycles/potentialevent, where vWhite=(sigmaI²+sigmaQ²)/2−vC. This time-average PSD has an alternating white variance when sigmaI!=sigmaQ; it is not claimed WSS or a complete cyclic-spectrum representation. Full-zone area is average marginal variance. Exact symmetric area to a is vC*(2/pi)*atan(((1+rho)/(1−rho))*tan(pi*a))+2a*vWhite; set full a=.5 area explicitly to vC+vWhite. Fixed a=.125,.25,.5. Show omitted area; no claim these normalized spectra are Cadence timeaverage/jitter outputs. Independent numerical quadrature and discrete Parseval preflight verify area accounting. Do not integrate periodic copies as extra independent power.
+
+## Validation, application and evidence
+
+Freeze protocol and collector before outcomes. Independent checker imports neither collector nor its math helpers; verify all masks, moments, seeds and trajectories by independent AR recurrence, exact moment identities and selected pair ledger. Compare first saved outputs with a fresh run locally and in cloud: floats within absolute1e-8fs² (or1e-10fs for raw timing samples), counts/IDs/masks exact. Preserve first failures and any bounded corrections. Numerical tolerances are not outcome-selection knobs.
+
+Website: default a practical edge-population and pulse-width review desk. Show unequal I/Q exposure, selected RMS versus equal-weight scalar, covariance and gaps, event replay with finite user-triggered motion, measurement-mode guidance tied to source, exact values and exportable review notes. Label authored versus source results. Start with the research question/finding/action, progressively disclose long method notes. No random animated decorative data, no fabricated measurements. Source paper PDFs remain private; retain attribution. All new outreach remains unsent.

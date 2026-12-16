@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "spectral_integrals": 54,
+  "maximum_area_difference_fs2": 5.723268259316683e-07,
+  "gap_covariance_dense_checks": 72,
+  "parseval_known_vector": true,
+  "scope": "Authored timing-error model, not circuit validation"
+}

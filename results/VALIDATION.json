@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "settings": 72,
+  "replicates": 2304,
+  "reconstructed_moments": 13824,
+  "saved_spectral_areas_checked": 216,
+  "trace_float_values": 442368,
+  "maximum_moment_difference_fs2": 1.6370904631912708e-11,
+  "independence": "No study/timing imports; reconstruct common noise by solving a banded linear system rather than IIR filtering. All masks, seeds, gaps and conditional moments independently checked."
+}

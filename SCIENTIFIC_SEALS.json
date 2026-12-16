@@ -1,0 +1,13 @@
+{
+  "PROTOCOL.md": "c3e2dd5b1c313a9d28dbebec06245da78f20d0c693dbc2c51fd92b00b85d50a4",
+  "timing.py": "aa351eeadb56ae143c204b8d85ccf4bd5cf0a1f1b58dcad39f09ee1cae228f0b",
+  "study.py": "7cd9cdf1ad1748de3f98437f8af7587702147737ca1a9b4e6e9083e3a23a6835",
+  "preflight.py": "35c5aaab89c6b90aecc90f2e5a666d047affcb1d77ee83e4ad02889284ca4ddc",
+  "check.py": "f47f710a5aaff54e243110fb0a2095d13c6ba1a520430d3ba121bc7458e60878",
+  "analyse.py": "741e2850a2f72fa4b12c06fa25fdae75e94e175a29616d0a4fe7a68a0563b2fc",
+  "requirements.txt": "86e921c6127d8f07900d23c9e24ef4ad0ce7f68aec2ab814c6df2a3953d3b28b",
+  "PREFLIGHT.json": "5f9ea75a2e3550f9232ef2360713a41463d4619cdb92dae3bfd654ea407692dc",
+  "results/cases.json": "6fde49321038a45ff9e93f9366f6a119376a89a27e80b887ac17d5c29e52be6d",
+  "results/summary.json": "6598eb13a0e5ac6fdbdd86c22549a3a22214b46baf33dee7e6d694674acb45f7",
+  "results/VALIDATION.json": "4705e04c1d1591bd641dcf3ce4282199fc86fd5ea29a2223bf9c90c370cca476"
+}
