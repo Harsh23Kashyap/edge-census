@@ -36,7 +36,7 @@ function spectrum(){
  document.querySelectorAll('[data-band]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.band)===band)));
 }
 function act(action){
- if(action==='retry'){load();return;}if(!item)return;
+ if(action==='retry'){load(true);return;}if(!item)return;
  if(action==='play'){if(timer){stop();return;}if(matchMedia('(prefers-reduced-motion: reduce)').matches){$('note-status').textContent='Reduced motion enabled. Use Step to inspect events.';return;}if(position===63)position=0;$('play').textContent='Pause';timer=setInterval(()=>{position++;render();if(position===63)stop();},90);}
  if(action==='step'){stop();position=Math.min(63,position+1);render();}
  if(action==='reset'){stop();position=0;render();}
@@ -46,5 +46,15 @@ function act(action){
 }
 document.addEventListener('click',e=>{let action=e.target.closest('[data-action]');if(action)act(action.dataset.action);let b=e.target.closest('[data-band]');if(b){band=Number(b.dataset.band);spectrum();}});
 document.addEventListener('change',e=>{if(['sigma','pattern','common','rho','replicate'].includes(e.target.id))select();});document.addEventListener('input',e=>{if(e.target.id==='position'){stop();position=Number(e.target.value);render();}});document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});new IntersectionObserver(entries=>{if(!entries[0].isIntersecting)stop();}).observe($('desk'));matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',stop);
-async function load(){$('loading').hidden=false;$('error').hidden=true;$('loaded').hidden=true;try{const r=await fetch('study.json',{cache:'no-cache'});if(!r.ok)throw Error('HTTP '+r.status);data=await r.json();if(data.cases.length!==72)throw Error('Incomplete study');$('loaded').hidden=false;select();$('validation-text').textContent='Independent validation reconstructs all 2,304 runs using a banded linear-system solve rather than the collector’s IIR filter, checks 13,824 moments, 442,368 saved trace values, every seed/mask/gap and conditional identity. Independent quadrature checks 54 spectral integrals. Fresh local and cloud reproductions are recorded separately in the repository.';}catch{$('error').hidden=false;}finally{$('loading').hidden=true;}}
+function resumeAfterRetry(retry) {
+  if (document.activeElement !== retry) return;
+  const title = document.querySelector('h1');
+  title.tabIndex = -1;
+  title.focus();
+}
+async function load(retrying = false) {
+ const retry = document.querySelector('[data-action="retry"]');
+ if (retry.getAttribute('aria-disabled') === 'true') return;
+ if (retrying) retry.setAttribute('aria-disabled', 'true');
+ $('loading').hidden=false;if(!retrying)$('error').hidden=true;$('loaded').hidden=true;try{const r=await fetch('study.json',{cache:'no-cache'});if(!r.ok)throw Error('HTTP '+r.status);data=await r.json();if(data.cases.length!==72)throw Error('Incomplete study');$('loaded').hidden=false;select();$('validation-text').textContent='Independent validation reconstructs all 2,304 runs using a banded linear-system solve rather than the collector’s IIR filter, checks 13,824 moments, 442,368 saved trace values, every seed/mask/gap and conditional identity. Independent quadrature checks 54 spectral integrals. Fresh local and cloud reproductions are recorded separately in the repository.';resumeAfterRetry(retry);$('error').hidden=true;}catch{$('error').hidden=false;}finally{$('loading').hidden=true;retry.removeAttribute('aria-disabled');}}
 load();
