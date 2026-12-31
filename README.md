@@ -11,7 +11,7 @@ Across 72 fixed settings, accounting for selected edge populations reduces mean 
 
 ## Reproduce
 
-Python 3.12+ and Node for the JavaScript syntax check. Dependencies are pinned; no Cadence licence, PDK or network data download is required.
+Python 3.12+ and Node for the JavaScript syntax check. The requirements file pins the dependencies. The study needs no Cadence licence, PDK or network data download. Use a disposable checkout for the reproduction sequence because it rewrites the saved summary and site projection.
 
 ```sh
 python -m pip install -r requirements.txt
@@ -28,7 +28,7 @@ python scripts/build_site.py
 python -m http.server 8000 --directory _site
 ```
 
-The browser runs on saved evidence and includes the first four fixed trace prefixes per setting, with aggregate statistics from all 32 runs. Save review notes locally or export JSON with source, parameters, selected run and uncertainty. No data is submitted by the review controls.
+To inspect only the saved release, build `_site` with `scripts/build_site.py`, then run the final HTTP server command. The browser runs on saved evidence and includes the first four fixed trace prefixes per setting, with aggregate statistics from all 32 runs. Save review notes locally or export JSON with source, parameters, selected run and uncertainty. No data is submitted by the review controls.
 
 ## Sources and rights
 
