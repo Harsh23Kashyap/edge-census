@@ -22,6 +22,22 @@ function aggregate(){
  $('aggregate-text').textContent=`${item.pattern}; I ${item.sigma_I_fs} fs, Q ${item.sigma_Q_fs} fs; common fraction ${percent(item.common_fraction)}, correlation ${item.rho}. Empirical second moments average all32independent runs. The plotted RMS is the square root of that pooled moment, not an average of run RMS values.`.replace('all32independent','all 32 independent');
  const max=Math.max(...rows.map(r=>r[1]));let svg='<title id="comparison-title">Edge and pulse-width RMS equivalents</title><desc id="comparison-description">Six labeled controls and empirical values. Exact values are in the accompanying table.</desc>';
  rows.forEach((r,i)=>{const y=32+i*39;svg+=`<text x="10" y="${y}" fill="#e3e9df" font-size="13">${r[0]}</text><rect x="300" y="${y-14}" width="${370*r[1]/max}" height="18" fill="${r[2]}"/><text x="705" y="${y}" fill="#e3e9df" font-size="13">${fmt(r[1])} fs</text>`;});svg+='<text x="300" y="286" fill="#c0cbbf" font-size="12">RMS equivalent, zero baseline</text>';$('comparison').innerHTML=svg;
+ $('comparison-phone').replaceChildren(...rows.map(([name,value,color])=>{
+  const row=document.createElement('li');
+  const label=document.createElement('span');
+  label.textContent=name;
+  const result=document.createElement('strong');
+  result.textContent=`${fmt(value)} fs`;
+  const track=document.createElement('span');
+  track.className='rms-track';
+  track.setAttribute('aria-hidden','true');
+  const bar=document.createElement('span');
+  bar.style.width=`${100*value/max}%`;
+  bar.style.backgroundColor=color;
+  track.append(bar);
+  row.append(label,result,track);
+  return row;
+ }));
  $('table').innerHTML='<table><caption>Saved analytical and empirical values for this setting</caption><thead><tr><th>Quantity</th><th>RMS equivalent</th><th>Second moment</th></tr></thead><tbody>'+rows.map(r=>`<tr><th>${r[0]}</th><td>${fmt(r[1],6)} fs</td><td>${fmt(r[1]**2,6)} fs²</td></tr>`).join('')+'</tbody></table>';
  $('uncertainty').textContent=`Monte Carlo bootstrap95%intervals for the mean second moment: edge [${summary.edge_bootstrap95.map(x=>fmt(x)).join(', ')}] fs²; pulse width [${summary.width_bootstrap95.map(x=>fmt(x)).join(', ')}] fs². Model edge target ${summary.edge_target_in_interval?'inside':'outside'} its interval; pulse-width target ${summary.width_target_in_interval?'inside':'outside'}. Across72settings, ${data.summary.secondary.edge_target_in_mc_intervals} edge and ${data.summary.secondary.width_target_in_mc_intervals} width targets fall inside; misses are retained.`.replace('bootstrap95%intervals','bootstrap 95% intervals').replace('Across72settings','Across 72 settings');
 }
